@@ -32,14 +32,14 @@ Tools (`xcode-select --install`).
 **With [Homebrew](https://brew.sh)**:
 
 ```sh
-brew install haoyangzhang99/tap/coding-agent-status-bar
+brew install terracoo/tap/coding-agent-status-bar
 coding-agent-status-bar-install
 ```
 
 **From source**, which also needs [uv](https://docs.astral.sh/uv/) (`brew install uv`):
 
 ```sh
-git clone https://github.com/haoyangzhang99/CodingAgentStatusBar.git
+git clone https://github.com/terracoo/CodingAgentStatusBar.git
 cd CodingAgentStatusBar
 ./install.sh
 ```

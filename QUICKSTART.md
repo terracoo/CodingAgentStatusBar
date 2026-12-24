@@ -4,7 +4,7 @@ You need a Mac with the Xcode Command Line Tools (`xcode-select --install`) and
 [uv](https://docs.astral.sh/uv/) (`brew install uv`).
 
 ```sh
-git clone https://github.com/haoyangzhang99/CodingAgentStatusBar.git
+git clone https://github.com/terracoo/CodingAgentStatusBar.git
 cd CodingAgentStatusBar
 ./install.sh
 ```
