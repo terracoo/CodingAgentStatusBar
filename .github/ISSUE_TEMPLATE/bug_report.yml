@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: The [troubleshooting section](https://github.com/haoyangzhang99/CodingAgentStatusBar#troubleshooting) covers the usual causes.
+      value: The [troubleshooting section](https://github.com/terracoo/CodingAgentStatusBar#troubleshooting) covers the usual causes.
   - type: textarea
     id: what
     attributes:

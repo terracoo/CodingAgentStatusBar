@@ -60,7 +60,7 @@ The whole app is these parts:
 | `src/coding_agent_status_bar/utils/logger.py` | Logging |
 | `tools/pycode/` | Code navigation and quality CLI for development (see `.opencode/AGENTS.md`) |
 | `install.sh`, `uninstall.sh` | Copy, build, install, and remove everything |
-| `packaging/homebrew/` | The Homebrew formula, published from here to `haoyangzhang99/homebrew-tap` |
+| `packaging/homebrew/` | The Homebrew formula, published from here to `terracoo/homebrew-tap` |
 | `assets/make_icon.py` | Draws the app icon; run `uv run python assets/make_icon.py` to regenerate `AppIcon.png` and `AppIcon.icns` |
 
 How the plugin, snapshots, and launcher fit together is described in
@@ -110,6 +110,9 @@ the app through the Homebrew formula.
 
 If `XDG_CONFIG_HOME` was set when you ran `./install.sh`, the files above are in that folder instead
 of `~/.config`; `XDG_DATA_HOME` does the same for `~/.local/share`. `CODEX_HOME` and `CLAUDE_CONFIG_DIR` likewise replace `~/.codex` and `~/.claude` below.
+
+The app's ID keeps the old GitHub name, `io.github.haoyangzhang99.CodingAgentStatusBar`: a new ID would
+break **Launch at login** and the hooks for people who already installed the app.
 
 **No Codex status:**
 - Check that `~/.codex/hooks.json` has hooks running `coding-agent-status-bar-codex.py`; if not, run
@@ -171,8 +174,8 @@ Claude Code), which it does only while the OpenCode app is installed:
 2. Tag the merged commit and push the tag: `git tag v1.0.0 && git push origin v1.0.0`. Then create the
    GitHub release from it.
 3. Get the checksum of the archive GitHub made for the tag:
-   `curl -fsSL https://github.com/haoyangzhang99/CodingAgentStatusBar/archive/refs/tags/v1.0.0.tar.gz | shasum -a 256`
+   `curl -fsSL https://github.com/terracoo/CodingAgentStatusBar/archive/refs/tags/v1.0.0.tar.gz | shasum -a 256`
 4. Put the new `url` and `sha256` in `packaging/homebrew/coding-agent-status-bar.rb`, without the comment
-   about the placeholder, and copy it to `Formula/` in `haoyangzhang99/homebrew-tap`.
-5. Check it from there: `brew install haoyangzhang99/tap/coding-agent-status-bar`,
-   `brew test coding-agent-status-bar` and `brew audit --strict --online haoyangzhang99/tap/coding-agent-status-bar`.
+   about the placeholder, and copy it to `Formula/` in `terracoo/homebrew-tap`.
+5. Check it from there: `brew install terracoo/tap/coding-agent-status-bar`,
+   `brew test coding-agent-status-bar` and `brew audit --strict --online terracoo/tap/coding-agent-status-bar`.

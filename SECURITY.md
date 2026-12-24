@@ -3,7 +3,7 @@
 ## Reporting a problem
 
 Please report security problems privately: open the repository's **Security** tab and choose
-[**Report a vulnerability**](https://github.com/haoyangzhang99/CodingAgentStatusBar/security/advisories/new).
+[**Report a vulnerability**](https://github.com/terracoo/CodingAgentStatusBar/security/advisories/new).
 Don't open a public issue for them.
 
 Only the latest version gets fixes.

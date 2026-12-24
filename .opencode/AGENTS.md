@@ -26,7 +26,7 @@ OpenCode, are working, done, or waiting for the user. Read `DEVELOPMENT.md` for 
   `main`, named for the change (such as `settings-window` or `fix-idle-label`).
 - Run the Python and plugin tests and `make lint` before committing.
 - Push the branch and open a pull request against `main` in
-  `haoyangzhang99/CodingAgentStatusBar` (pass `--repo`; the `upstream` remote is the original
+  `terracoo/CodingAgentStatusBar` (pass `--repo`; the `upstream` remote is the original
   project and must never get pull requests).
 - Merge only when the user asks. Delete the branch after merging, then update local `main`.
 

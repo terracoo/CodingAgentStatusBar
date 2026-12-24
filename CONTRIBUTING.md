@@ -15,7 +15,7 @@ issue first, so that you don't put work into something that doesn't fit.
 ## Making a change
 
 ```sh
-git clone https://github.com/haoyangzhang99/CodingAgentStatusBar.git
+git clone https://github.com/terracoo/CodingAgentStatusBar.git
 cd CodingAgentStatusBar
 uv sync
 make run     # quit the installed app first
