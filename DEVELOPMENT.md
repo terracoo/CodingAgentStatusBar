@@ -175,7 +175,7 @@ Claude Code), which it does only while the OpenCode app is installed:
    GitHub release from it.
 3. Get the checksum of the archive GitHub made for the tag:
    `curl -fsSL https://github.com/terracoo/CodingAgentStatusBar/archive/refs/tags/v1.0.0.tar.gz | shasum -a 256`
-4. Put the new `url` and `sha256` in `packaging/homebrew/coding-agent-status-bar.rb`, without the comment
-   about the placeholder, and copy it to `Formula/` in `terracoo/homebrew-tap`.
+4. Put the new `url` and `sha256` in `packaging/homebrew/coding-agent-status-bar.rb`,
+   and copy it to `Formula/` in `terracoo/homebrew-tap`.
 5. Check it from there: `brew install terracoo/tap/coding-agent-status-bar`,
    `brew test coding-agent-status-bar` and `brew audit --strict --online terracoo/tap/coding-agent-status-bar`.

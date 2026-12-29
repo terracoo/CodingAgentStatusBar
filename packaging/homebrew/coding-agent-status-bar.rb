@@ -2,8 +2,7 @@ class CodingAgentStatusBar < Formula
   desc "Menu bar status for Claude Code, Codex and Antigravity"
   homepage "https://github.com/terracoo/CodingAgentStatusBar"
   url "https://github.com/terracoo/CodingAgentStatusBar/archive/refs/tags/v1.0.0.tar.gz"
-  # Placeholder until v1.0.0 is tagged; see "Releasing" in DEVELOPMENT.md.
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "4b64c8e93e7ee1205250f58b395c1e348280b9ad2daa10f3c4a02881801dac6d"
   license "MIT"
 
   depends_on :macos
