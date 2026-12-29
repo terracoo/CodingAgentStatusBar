@@ -56,6 +56,22 @@ if (!process.env.MONITOR_PLUGIN_TEST_CHILD) {
     }
     assert.fail("Timed out waiting for test condition");
   }
+  // A snapshot can be read before the plugin has set the timer for its next one. Moving the clock then
+  // would be missed, so wait for that timer too. The plugin's other timer has a different delay.
+  let snapshotTimers = 0;
+  function countSnapshotTimers() {
+    snapshotTimers = 0;
+    const schedule = globalThis.setTimeout;
+    globalThis.setTimeout = (callback, delay, ...args) => {
+      if (delay !== 2_000) return schedule(callback, delay, ...args);
+      snapshotTimers++;
+      return schedule(() => { snapshotTimers--; callback(...args); }, delay);
+    };
+  }
+  async function written(check) {
+    await until(check);
+    await until(() => snapshotTimers > 0);
+  }
   const settle = async () => { for (let i = 0; i < 30; i++) await immediate(); };
 
   // A controllable event stream; each subscribe() call opens a new one.
@@ -91,6 +107,7 @@ if (!process.env.MONITOR_PLUGIN_TEST_CHILD) {
 
   async function setup(t, dir = directory, sessions = {}) {
     t.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1_000_000 });
+    countSnapshotTimers();
     const stream = events();
     // pending: sessionID -> pending permission requests; unset means the list is unavailable.
     const state = { sessions, lookups: [], failLookup: false, pending: undefined, onList: undefined };
@@ -116,7 +133,7 @@ if (!process.env.MONITOR_PLUGIN_TEST_CHILD) {
     };
     const dispose = await plugin.setup(ctx);
     t.after(dispose);
-    await until(async () => !(await absent(filename(dir))));
+    await written(async () => !(await absent(filename(dir))));
     await until(async () => (await readdir(parent)).every((name) => !name.endsWith(".tmp")));
     await settle();
     return { stream, state, dispose, ctx };
@@ -127,13 +144,13 @@ if (!process.env.MONITOR_PLUGIN_TEST_CHILD) {
     stream.push(...list);
     await settle();
     t.mock.timers.tick(2_000);
-    await until(async () => (await snapshot()).updated > before);
+    await written(async () => (await snapshot()).updated > before);
     await settle();
   }
   // Move the clock forward and wait for the snapshot written at the new time.
   async function advance(t, ms) {
     t.mock.timers.tick(ms);
-    await until(async () => (await snapshot()).updated === Date.now());
+    await written(async () => (await snapshot()).updated === Date.now());
     await settle();
   }
   const event = (type, data, location = { directory }) => ({ id: "evt", created: 0, type, ...(location ? { location } : {}), data });
@@ -372,7 +389,7 @@ if (!process.env.MONITOR_PLUGIN_TEST_CHILD) {
     stream.push(event("permission.asked", { id: "p3", sessionID: "s", action: "edit", resources: [] }));
     await settle();
     release();
-    await until(async () => (await snapshot()).updated === Date.now());
+    await written(async () => (await snapshot()).updated === Date.now());
     assert.equal((await snapshot()).sessions[0].permission, true);
     state.onList = undefined;
     await advance(t, 2_000);
