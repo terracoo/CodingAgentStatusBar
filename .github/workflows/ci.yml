@@ -13,12 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: macos-26
-    timeout-minutes: 20
-    env:
-      # The app embeds uv's own Python, so test with that rather than the runner's.
-      UV_PYTHON_PREFERENCE: only-managed
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,15 +24,18 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - run: uv sync --locked
+      # Only the dev tools: the app's own dependencies need macOS.
+      - run: uv sync --locked --only-group dev
       - name: ruff and shellcheck
         run: make lint
-      - name: pytest
-        run: uv run pytest tests/ -q
+        env:
+          UV_NO_SYNC: 1
       - name: node --test
+        if: ${{ !cancelled() }}
         run: node --test --experimental-test-module-mocks tests/*.test.mjs
 
-  homebrew:
+  # One job, since GitHub is often short of Macs and each job waits for its own.
+  macos:
     runs-on: macos-26
     timeout-minutes: 20
     env:
@@ -72,3 +72,14 @@ jobs:
           grep -q "$HOME/.local/share/coding-agent-status-bar" "$HOME/.claude/settings.json"
           coding-agent-status-bar-uninstall --purge
           test ! -e "$HOME/.local/share/coding-agent-status-bar"
+      # After Homebrew, so that installs without uv already set up. Runs even if that failed.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: ${{ !cancelled() }}
+      - name: pytest
+        if: ${{ !cancelled() }}
+        run: |
+          uv sync --locked
+          uv run pytest tests/ -q
+        env:
+          # The app embeds uv's own Python, so test with that rather than the runner's.
+          UV_PYTHON_PREFERENCE: only-managed

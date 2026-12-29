@@ -90,7 +90,9 @@ env -u XDG_CONFIG_HOME -u XDG_DATA_HOME -u CLAUDE_CONFIG_DIR -u CODEX_HOME \
 ```
 
 The same checks run on GitHub for every pull request (`.github/workflows/ci.yml`), which also installs
-the app through the Homebrew formula.
+the app through the Homebrew formula. Lint and the plugin tests run on Linux, and the rest in one macOS
+job, because GitHub's Macs are sometimes all busy. If the `macos` job is cancelled after 15 minutes
+without starting, that is why: run it again.
 
 ## Debugging
 
